@@ -436,30 +436,30 @@ public class CommonEvents {
         }
     }
 
-    @SubscribeEvent
-    public void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
-        Player player = event.getEntity();
-        if (event.getItemStack().getItem() == Items.GLASS_BOTTLE) {
-            HitResult raytraceresult = getPlayerPOVHitResult(event.getLevel(), player, ClipContext.Fluid.SOURCE_ONLY);
-            if (raytraceresult.getType() == HitResult.Type.BLOCK) {
-                BlockPos blockpos = ((BlockHitResult) raytraceresult).getBlockPos();
-                if (event.getLevel().mayInteract(player, blockpos)) {
-                    if (event.getLevel().getFluidState(blockpos).getFluidType() == ACFluidRegistry.PURPLE_SODA_FLUID_TYPE.get()) {
-                        player.gameEvent(GameEvent.ITEM_INTERACT_START);
-                        event.getLevel().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.NEUTRAL, 1.0F, 1.0F);
-                        player.awardStat(Stats.ITEM_USED.get(Items.GLASS_BOTTLE));
-                        if (!player.addItem(new ItemStack(ACItemRegistry.PURPLE_SODA_BOTTLE.get()))) {
-                            player.spawnAtLocation(new ItemStack(ACItemRegistry.PURPLE_SODA_BOTTLE.get()));
-                        }
-                        player.swing(event.getHand());
-                        if (!player.isCreative()) {
-                            event.getItemStack().shrink(1);
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // @SubscribeEvent
+    // public void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+    //     Player player = event.getEntity();
+    //     if (event.getItemStack().getItem() == Items.GLASS_BOTTLE) {
+    //         HitResult raytraceresult = getPlayerPOVHitResult(event.getLevel(), player, ClipContext.Fluid.SOURCE_ONLY);
+    //         if (raytraceresult.getType() == HitResult.Type.BLOCK) {
+    //             BlockPos blockpos = ((BlockHitResult) raytraceresult).getBlockPos();
+    //             if (event.getLevel().mayInteract(player, blockpos)) {
+    //                 if (event.getLevel().getFluidState(blockpos).getFluidType() == ACFluidRegistry.PURPLE_SODA_FLUID_TYPE.get()) {
+    //                     player.gameEvent(GameEvent.ITEM_INTERACT_START);
+    //                     event.getLevel().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.NEUTRAL, 1.0F, 1.0F);
+    //                     player.awardStat(Stats.ITEM_USED.get(Items.GLASS_BOTTLE));
+    //                     if (!player.addItem(new ItemStack(ACItemRegistry.PURPLE_SODA_BOTTLE.get()))) {
+    //                         player.spawnAtLocation(new ItemStack(ACItemRegistry.PURPLE_SODA_BOTTLE.get()));
+    //                     }
+    //                     player.swing(event.getHand());
+    //                     if (!player.isCreative()) {
+    //                         event.getItemStack().shrink(1);
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
 
     private static BlockHitResult getPlayerPOVHitResult(Level level, Player player, ClipContext.Fluid fluid) {
         float f = player.getXRot();
