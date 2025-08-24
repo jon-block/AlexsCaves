@@ -573,7 +573,7 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
             this.level().addParticle(itemParticleOption, vec31.x, vec31.y, vec31.z, ((double) this.random.nextFloat() - 0.5D) * 0.2D, ((double) this.random.nextFloat() - 0.5D) * 0.2D, ((double) this.random.nextFloat() - 0.5D) * 0.2D);
         }
         if(!level().isClientSide){
-            if(!isOvenSpawned() && shouldDropLoot() && random.nextInt(2) == 0 && this.isAlive()){
+            if(shouldDropLoot() && random.nextInt(2) == 0 && this.isAlive()){
                 this.spawnAtLocation(new ItemStack(ACItemRegistry.GINGERBREAD_CRUMBS.get()));
             }
             if(arm){
